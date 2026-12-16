@@ -1,0 +1,57 @@
+/* Waybar - Tokyo Night */
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background: rgba(26, 27, 38, 0.94);
+  color: #c0caf5;
+  border: 1px solid #292e42;
+  border-radius: 8px;
+}
+
+#workspaces button {
+  padding: 0 8px;
+  margin: 3px 2px;
+  color: #565f89;
+  background: transparent;
+  border-radius: 6px;
+}
+#workspaces button.focused {
+  color: #7aa2f7;
+  background: #292e42;
+}
+#workspaces button.urgent {
+  color: #f7768e;
+}
+
+#mode {
+  color: #1a1b26;
+  background: #e0af68;
+  padding: 0 8px;
+  margin: 3px 4px;
+  border-radius: 6px;
+}
+
+#window {
+  color: #a9b1d6;
+  padding: 0 8px;
+}
+
+#cpu, #memory, #pulseaudio, #network, #battery, #clock {
+  padding: 0 8px;
+}
+#cpu { color: #9ece6a; }
+#memory { color: #7dcfff; }
+#pulseaudio { color: #bb9af7; }
+#network { color: #7aa2f7; }
+#battery { color: #c0caf5; }
+#battery.charging { color: #9ece6a; }
+#battery.warning:not(.charging) { color: #e0af68; }
+#battery.critical:not(.charging) { color: #f7768e; }
+#clock { color: #7dcfff; }
