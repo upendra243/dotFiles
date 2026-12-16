@@ -29,10 +29,19 @@ brew_bundle() {
 install_packages_darwin() {
   install_homebrew "Homebrew is not installed. Install it now (official installer, asks for your password)?" ||
     { warn "Skipping packages: Homebrew is required on macOS."; return 0; }
-  if ask_yn "Install Karabiner-Elements (Caps Lock = Esc on tap, Ctrl on hold)? It needs a keyboard driver you approve in System Settings." n; then
-    export DOTFILES_WITH_KARABINER=1
+  local karabiner=0
+  if ! brew list --cask karabiner-elements >/dev/null 2>&1 &&
+    ask_yn "Install Karabiner-Elements (Caps Lock = Esc on tap, Ctrl on hold)? It needs a keyboard driver you approve in System Settings." n; then
+    karabiner=1
   fi
   brew_bundle
+  if [ "$karabiner" = 1 ]; then
+    if run brew install --cask karabiner-elements; then
+      info "Open Karabiner-Elements once and approve its driver and Input Monitoring in System Settings."
+    else
+      warn "Karabiner-Elements failed. Re-run: brew install --cask karabiner-elements"
+    fi
+  fi
 }
 
 linux_pkg_manager() {

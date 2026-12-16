@@ -34,7 +34,10 @@ if (( $+commands[fzf] )); then
     export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
   fi
   # Ctrl-R history, Ctrl-T files, Alt-C cd. fzf >= 0.48 ships its own integration.
-  if fzf --zsh >/dev/null 2>&1; then
+  # Key bindings need a terminal; skip them in scripts and CI (fzf warns about zle there).
+  if [[ ! -t 0 ]]; then
+    :
+  elif fzf --zsh >/dev/null 2>&1; then
     source <(fzf --zsh)
   elif [[ -r /usr/share/doc/fzf/examples/key-bindings.zsh ]]; then
     source /usr/share/doc/fzf/examples/key-bindings.zsh

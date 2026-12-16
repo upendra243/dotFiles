@@ -38,13 +38,13 @@ if OS.mac?
 
   # Tiling desktop (Phases 3-4)
   tap "nikitabobko/tap"
-  cask "nikitabobko/tap/aerospace"
+  # Third-party taps: Homebrew 7+ only loads them once trusted.
+  cask "nikitabobko/tap/aerospace", trusted: true
   tap "FelixKratz/formulae"
-  brew "FelixKratz/formulae/sketchybar"
-  brew "FelixKratz/formulae/borders"
+  brew "FelixKratz/formulae/sketchybar", trusted: true
+  brew "FelixKratz/formulae/borders", trusted: true
   cask "font-sketchybar-app-font"
 
-  # Caps Lock = Esc on tap / Ctrl on hold. Installs a keyboard driver, so it's opt-in:
-  # install.sh asks and sets DOTFILES_WITH_KARABINER=1.
-  cask "karabiner-elements" if ENV["DOTFILES_WITH_KARABINER"] == "1"
+  # Karabiner-Elements (Caps Lock = Esc/Ctrl) is opt-in: install.sh asks and installs it
+  # separately, because brew drops non-HOMEBREW_ environment variables before reading this file.
 end
