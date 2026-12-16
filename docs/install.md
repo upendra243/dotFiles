@@ -84,6 +84,26 @@ Restore removes only the symlinks that run created, moves the originals back, pu
 back and stops the Homebrew services it started. Your `.local` files are kept, because they hold your settings.
 Delete them yourself if you want them gone. Installed packages are not uninstalled.
 
+### Removing packages
+
+Restore leaves packages alone, because Homebrew is shared with everything else on the machine and some of these
+tools may have been there before. To remove only what the installer added, take a snapshot **before** installing:
+
+```bash
+brew list --formula -1 > ~/brew-before-formulae.txt
+brew list --cask -1    > ~/brew-before-casks.txt
+```
+
+Later, list what's new, review it, then remove it:
+
+```bash
+brew list --formula -1 | sort | comm -13 <(sort ~/brew-before-formulae.txt) -
+brew list --cask -1    | sort | comm -13 <(sort ~/brew-before-casks.txt) -
+```
+
+Pass the names you want gone to `brew uninstall` (add `--cask` for casks). Don't use `brew bundle cleanup --force`:
+it removes everything that isn't in the Brewfile, including your own packages.
+
 ## Privileges
 
 Everything is per-user. The only steps that touch anything outside `$HOME`:

@@ -33,8 +33,25 @@ git clone https://github.com/upendra243/dotFiles.git ~/.dotfiles
 ~/.dotfiles/install.sh
 ```
 
-Using a fork? Set `DOTFILES_REPO=https://github.com/<you>/dotFiles.git` before the one-liner.
-Only want the configs and no packages? Add `--no-packages`.
+### Options with the one-liner
+
+`bash -c` treats the first argument after the script as the script's name, so put a `-` placeholder before any
+options:
+
+```bash
+# Review your old shell config block by block while migrating
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/upendra243/dotFiles/master/install.sh)" - --migrate interactive
+
+# Configs only, no packages (never asks for your password)
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/upendra243/dotFiles/master/install.sh)" - --no-packages
+```
+
+All options are listed in [docs/install.md](docs/install.md#options). From a clone, just pass them directly:
+`./install.sh --migrate interactive`.
+
+- **Already have a clone?** The one-liner installs from `~/.dotfiles`. To make an existing clone the live copy, set
+  `DOTFILES_DIR=/path/to/your/clone` before the one-liner. It runs `git pull` there and installs from it.
+- **Using a fork?** Set `DOTFILES_REPO=https://github.com/<you>/dotFiles.git` before the one-liner.
 
 After installing on macOS: allow AeroSpace in **System Settings → Privacy & Security → Accessibility**,
 set Raycast's hotkey to `alt-d` if you like i3's launcher key, then log out and back in once.
@@ -55,6 +72,30 @@ See [docs/macos.md](docs/macos.md).
 |---|---|
 | `~/.zshrc`, `~/.zprofile`, `~/.config/zsh/` | `~/.zshrc.local`, `~/.zprofile.local` |
 | `~/.gitconfig` | `~/.gitconfig.local` (name, email, credentials) |
+
+## Undo
+
+There are two ways back, depending on how much you want to undo.
+
+**Everything: `./install.sh --restore`.** It undoes the latest install run (`--restore all` undoes every run):
+
+| Undone by `--restore` | Not undone (on purpose) |
+|---|---|
+| Every config link: shell, git, Neovim, tmux, Ghostty **and** the desktop | Installed Homebrew packages and apps ([how to remove them](docs/install.md#removing-packages)) |
+| Your original `.zshrc`, `.zprofile`, `.gitconfig` come back exactly | Your `*.local` files (they hold your settings; delete them yourself) |
+| macOS settings return to their previous values (Dock, menu bar, Spaces, key repeat, ...) | AeroSpace's login item (System Settings → General → Login Items) |
+| SketchyBar and borders are stopped and no longer start at login | |
+
+**Only the tiling desktop (macOS), keeping the terminal setup.** You do this by hand in System Settings and menus,
+in three levels:
+
+| Level | What you do | Result | Back to tiling |
+|---|---|---|---|
+| 1. Take a break | Disable/quit AeroSpace, `brew services stop sketchybar borders`, show the Dock and menu bar again | Normal macOS windows today | Reverse the same steps |
+| 2. Keep it off | Level 1, plus remove AeroSpace from Login Items and restore your Mission Control, keyboard and Caps Lock settings | Stays off after restarts | Reverse the same steps |
+| 3. Remove it | Level 2, plus uninstall AeroSpace, SketchyBar, borders (and Karabiner) | Desktop apps gone | Run the installer again |
+
+Step-by-step instructions: [docs/macos.md → Turning the tiling desktop off](docs/macos.md#turning-the-tiling-desktop-off).
 
 ## Keys at a glance
 
