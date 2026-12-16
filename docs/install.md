@@ -3,14 +3,19 @@
 ## What `install.sh` does
 
 1. **Packages** (skip with `--no-packages`)
-   - macOS: installs Homebrew if missing, then `brew bundle --file=packages/Brewfile`.
-   - Linux: installs `packages/apt.txt`, `dnf.txt` or `pacman.txt` with your package manager (asks before using `sudo`).
+   - macOS: installs Homebrew if missing, asks whether to include Karabiner-Elements, then runs
+     `brew bundle --file=packages/Brewfile`.
+   - Linux: base packages (`packages/<apt|dnf|pacman>.txt`), the optional Sway desktop (`*-desktop.txt`),
+     Linuxbrew for current CLI tools (not on Arch), and JetBrainsMono Nerd Font. It asks before each one.
+     See [linux.md](linux.md).
 2. **Migrate personal settings** from your existing files into `*.local` files (see below).
 3. **Link configs.** Every entry in `home/` is symlinked into `$HOME`. Each directory in `home/.config/` is linked
    as a whole (for example `~/.config/zsh`), and other entries in your `~/.config` are left alone.
    Anything already at a target path is moved to the backup first.
 4. **Git hooks.** Points this repo's `core.hooksPath` at `.githooks/` (affects this repo only).
-5. **Login shell.** Offers to switch your login shell to zsh. The default is no.
+5. **macOS desktop** (macOS only, asks first): applies `macos/defaults.sh`, saving the old values, and starts
+   SketchyBar, borders and AeroSpace. Non-interactive runs (`--yes`) skip both. See [macos.md](macos.md).
+6. **Login shell.** Offers to switch your login shell to zsh. The default is no.
 
 ## Options
 
@@ -74,8 +79,9 @@ manifest.tsv      every backup, link and .local file the run created
 ./install.sh --restore all               # back to how things were before the first run
 ```
 
-Restore removes only the symlinks that run created and moves the originals back. Your `.local` files are kept,
-because they hold your settings. Delete them yourself if you want them gone.
+Restore removes only the symlinks that run created, moves the originals back, puts your previous macOS defaults
+back and stops the Homebrew services it started. Your `.local` files are kept, because they hold your settings.
+Delete them yourself if you want them gone. Installed packages are not uninstalled.
 
 ## Privileges
 
@@ -85,6 +91,18 @@ Everything is per-user. The only steps that touch anything outside `$HOME`:
 |---|---|---|
 | Installing Homebrew (macOS) | Homebrew's installer creates `/opt/homebrew` once | `--no-packages` |
 | `apt`/`dnf`/`pacman` (Linux) | System package managers need sudo | `--no-packages` |
+| Linuxbrew (Linux) | Its installer creates `/home/linuxbrew` once | answer "no", or `--no-packages` |
 | `chsh` | Changes *your* account's login shell | answer "no" (the default) |
 
 The installer refuses to run as root.
+
+## Recording the demos
+
+The terminal GIFs are scripted, so they can be re-recorded whenever the config changes. The desktop clip is
+recorded by hand.
+
+```bash
+brew bundle --file=packages/Brewfile.demo   # vhs + ffmpeg
+scripts/make-demos.sh                       # docs/demos/*.tape -> docs/assets/*.gif
+scripts/record-desktop.sh ~/Desktop/rec.mov # screen recording -> silent mp4 + gif
+```
