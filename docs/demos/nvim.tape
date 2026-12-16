@@ -8,9 +8,11 @@ Set Height 720
 Set Theme "TokyoNight"
 
 Hide
-Type "cd ~/.dotfiles && clear" Enter
+Type "cd ~/.dotfiles && clear"
+Enter
 Show
-Type "nvim" Enter
+Type "nvim"
+Enter
 Sleep 2.5s
 Space
 Sleep 200ms
@@ -23,5 +25,6 @@ Sleep 2s
 Space
 Sleep 2s
 Escape
-Type ":qa" Enter
+Type ":qa"
+Enter
 Sleep 500ms

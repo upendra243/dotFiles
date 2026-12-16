@@ -8,20 +8,23 @@ Set Height 720
 Set Theme "TokyoNight"
 
 Hide
-Type "tmux -L demo new -s demo" Enter
+Type "tmux -L demo new -s demo"
+Enter
 Sleep 1s
 Show
 Ctrl+A
 Type "|"
 Sleep 800ms
-Type "btop" Enter
+Type "btop"
+Enter
 Sleep 1.5s
 Ctrl+H
 Sleep 500ms
 Ctrl+A
 Type "-"
 Sleep 800ms
-Type "ll" Enter
+Type "ll"
+Enter
 Sleep 1.5s
 Ctrl+K
 Sleep 1s
@@ -32,4 +35,5 @@ Ctrl+A
 Type "z"
 Sleep 1s
 Hide
-Type "tmux -L demo kill-server" Enter
+Type "tmux -L demo kill-server"
+Enter

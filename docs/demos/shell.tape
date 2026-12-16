@@ -10,14 +10,18 @@ Set Theme "TokyoNight"
 Set TypingSpeed 60ms
 
 Hide
-Type "cd ~ && clear" Enter
+Type "cd ~ && clear"
+Enter
 Show
 Sleep 800ms
-Type "lt ~/.dotfiles/home/.config --level=1" Enter
+Type "lt ~/.dotfiles/home/.config --level=1"
+Enter
 Sleep 2s
-Type "z dotfiles" Enter
+Type "z dotfiles"
+Enter
 Sleep 1s
-Type "git lg -5" Enter
+Type "git lg -5"
+Enter
 Sleep 2.5s
 Ctrl+R
 Sleep 600ms
