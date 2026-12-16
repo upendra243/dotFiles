@@ -1,6 +1,26 @@
-# Arch packages (pacman). One per line.
+# Arch: base packages (always installed). Arch repos are current, so no Linuxbrew needed.
 git
 curl
 zsh
+base-devel
 shellcheck
 gitleaks
+zsh-autosuggestions
+zsh-syntax-highlighting
+starship
+fzf
+ripgrep
+fd
+bat
+eza
+zoxide
+git-delta
+lazygit
+yazi
+btop
+jq
+tealdeer
+neovim
+tree-sitter-cli
+tmux
+ttf-jetbrains-mono-nerd

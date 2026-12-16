@@ -3,7 +3,7 @@
 # Load order:
 #   1. ~/.config/zsh/*.zsh       shared modules (options, aliases, prompt, ...)
 #   2. ~/.config/zsh/os/<os>.zsh macOS- or Linux-only bits
-#   3. completion
+#   3. completion, then ~/.config/zsh/post/*.zsh (things that must load last)
 #   4. ~/.zshrc.local            THIS machine only: work PATHs, SSH aliases, tokens.
 #                                Never committed. Loaded last, so it wins.
 
@@ -23,5 +23,8 @@ unset _f
 
 autoload -Uz compinit
 compinit -d "$ZSH_CACHE_DIR/zcompdump"
+
+for _f in "$ZSH_CONFIG_DIR"/post/*.zsh(N); do source "$_f"; done
+unset _f
 
 [[ -r $HOME/.zshrc.local ]] && source "$HOME/.zshrc.local"

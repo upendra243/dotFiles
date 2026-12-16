@@ -1,5 +1,13 @@
-# Fedora packages (dnf). One per line.
+# Fedora: base packages (always installed). Modern CLI tools come from Linuxbrew.
 git
 curl
 zsh
+gcc
+make
+procps-ng
+file
 ShellCheck
+zsh-autosuggestions
+zsh-syntax-highlighting
+fontconfig
+unzip

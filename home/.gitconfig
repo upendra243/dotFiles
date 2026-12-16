@@ -25,6 +25,12 @@
 	sort = -committerdate
 [help]
 	autocorrect = prompt
+[delta]
+	# Used when delta is installed (zsh sets GIT_PAGER=delta). Ignored otherwise.
+	navigate = true
+	line-numbers = true
+	side-by-side = false
+	syntax-theme = ansi
 [alias]
 	st = status -sb
 	co = checkout

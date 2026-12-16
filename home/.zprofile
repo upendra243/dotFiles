@@ -7,8 +7,10 @@ for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbr
 done
 unset _brew
 
+export DOTFILES_DIR=${${(%):-%x}:A:h:h}   # repo root, resolved through the symlink
+
 typeset -U path PATH
-path=("$HOME/.local/bin"(N/) "$HOME/bin"(N/) $path)
+path=("$HOME/.local/bin"(N/) "$HOME/bin"(N/) "$DOTFILES_DIR/bin"(N/) $path)
 
 export EDITOR=vim
 (( $+commands[nvim] )) && EDITOR=nvim
