@@ -1,0 +1,15 @@
+# Debian/Ubuntu: Sway desktop (optional; install.sh asks).
+sway
+swaybg
+swayidle
+swaylock
+waybar
+fuzzel
+mako-notifier
+grim
+slurp
+wl-clipboard
+brightnessctl
+playerctl
+pulseaudio-utils
+foot

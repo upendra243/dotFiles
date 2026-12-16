@@ -1,0 +1,100 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:     # run the full install by hand from the Actions tab
+  schedule:
+    - cron: '0 4 * * 1' # weekly full install, catches upstream breakage
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: No personal data
+        run: scripts/check-personal.sh
+      - name: No secrets (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install validators
+        run: sudo apt-get update && sudo apt-get install -y zsh tmux lua5.4 sway
+      - name: shellcheck
+        run: |
+          shellcheck -S warning -x install.sh scripts/*.sh .githooks/pre-commit macos/defaults.sh bin/* \
+            home/.config/sketchybar/sketchybarrc home/.config/sketchybar/plugins/*.sh home/.config/borders/bordersrc
+      - name: zsh syntax
+        run: zsh -n home/.zshrc home/.zprofile home/.config/zsh/*.zsh home/.config/zsh/*/*.zsh
+      - name: Lua syntax (Neovim)
+        run: find home/.config/nvim -name '*.lua' -print0 | xargs -0 -n1 luac5.4 -p
+      - name: TOML / JSON
+        run: |
+          python3 - <<'EOF'
+          import json, re, tomllib
+          for f in ["home/.config/aerospace/aerospace.toml", "home/.config/starship.toml"]:
+              tomllib.load(open(f, "rb"))
+          json.load(open("home/.config/karabiner/karabiner.json"))
+          jsonc = open("home/.config/waybar/config.jsonc").read()
+          json.loads(re.sub(r"^\s*//.*$", "", jsonc, flags=re.M))
+          print("ok")
+          EOF
+      - name: tmux config
+        run: tmux -L ci -f /dev/null start-server \; source-file home/.config/tmux/tmux.conf
+      - name: sway config
+        run: sway --validate --config home/.config/sway/config
+
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install zsh
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y zsh
+      - name: Install, migrate, load and restore in a throwaway HOME
+        run: |
+          export HOME="$RUNNER_TEMP/home"
+          mkdir -p "$HOME"
+          printf 'export FOO=bar\n\nexport MY_API_TOKEN=xyz\n' > "$HOME/.zshrc"
+          printf '[user]\n\tname = Test\n\temail = test@example.com\n' > "$HOME/.gitconfig"
+
+          ./install.sh --yes --no-packages
+
+          for f in .zshrc .zprofile .gitconfig .vimrc .config/zsh .config/nvim .config/tmux .config/ghostty .config/starship.toml; do
+            test -L "$HOME/$f" || { echo "missing link: $f"; exit 1; }
+          done
+          if [ "$RUNNER_OS" = macOS ]; then test -L "$HOME/.config/aerospace" && test ! -e "$HOME/.config/sway"
+          else test -L "$HOME/.config/sway" && test ! -e "$HOME/.config/aerospace"; fi
+          grep -q 'FOO=bar' "$HOME/.zshrc.local"
+          test "$(git config --global user.email)" = test@example.com
+          zsh -ic 'test "$FOO" = bar'
+
+          ./install.sh --restore
+          test ! -L "$HOME/.zshrc"
+          grep -q 'FOO=bar' "$HOME/.zshrc"
+
+  full-install:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Full install (packages included)
+        run: ./install.sh --yes
+      - name: Tools are on PATH
+        run: zsh -lic 'for t in nvim tmux starship fzf rg fd bat eza zoxide lazygit delta; do command -v $t >/dev/null || { echo "missing $t"; exit 1; }; done'
+      - name: Neovim plugins install and start cleanly
+        run: zsh -lic 'nvim --headless "+Lazy! sync" +qa && nvim --headless +qa'

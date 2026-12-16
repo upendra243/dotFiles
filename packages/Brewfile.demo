@@ -1,0 +1,3 @@
+# Only needed to record the README demos: brew bundle --file=packages/Brewfile.demo
+brew "vhs"
+brew "ffmpeg"

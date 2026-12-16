@@ -1,0 +1,16 @@
+# Machine-local files never belong in this public repo.
+*.local
+.env
+.env.*
+*.pem
+*.key
+.dotfiles-backup/
+
+# Tooling noise
+.DS_Store
+.claude-flow/
+.claude/settings.local.json
+
+# Tools that write state into their (symlinked) config folders
+home/.config/karabiner/automatic_backups/
+home/.config/nvim/lazyvim.json

@@ -1,0 +1,163 @@
+# Sway - i3-compatible tiling for Wayland. Same keys as AeroSpace on macOS.
+# Reload: alt+shift+c        Docs: man 5 sway
+#
+#   alt+enter        terminal            alt+shift+q      close window
+#   alt+d            launcher (fuzzel)   alt+shift+c      reload
+#   alt+h/j/k/l      focus               alt+shift+h/j/k/l move
+#   alt+1..9         workspace           alt+shift+1..9   send window to workspace
+#   alt+tab          previous workspace  alt+n / alt+p    next / prev workspace
+#   alt+f            fullscreen          alt+shift+space  float / tile
+#   alt+e            toggle split        alt+s / alt+w    stacked / tabbed
+#   alt+b / alt+v    split horiz / vert  alt+r            resize mode (hjkl)
+#   alt+minus        scratchpad show     alt+shift+minus  move to scratchpad
+#   alt+q            lock screen         Print            screenshot a region
+
+# Alt matches macOS. Prefer the Super/Windows key? Change Mod1 to Mod4.
+set $mod Mod1
+set $left h
+set $down j
+set $up k
+set $right l
+# Ghostty if installed, otherwise foot.
+set $term sh -c 'command -v ghostty >/dev/null && exec ghostty || exec foot'
+set $menu fuzzel
+set $lock swaylock -f -c 1a1b26
+
+font pango:JetBrainsMono Nerd Font 10
+default_border pixel 2
+default_floating_border pixel 2
+titlebar_padding 6 2
+gaps inner 8
+gaps outer 0
+smart_gaps off
+focus_follows_mouse no
+mouse_warping container
+
+# Tokyo Night          border   background text     indicator child_border
+client.focused          #7aa2f7  #7aa2f7    #1a1b26  #bb9af7   #7aa2f7
+client.focused_inactive #414868  #1a1b26    #a9b1d6  #414868   #414868
+client.unfocused        #292e42  #1a1b26    #565f89  #292e42   #292e42
+client.urgent           #f7768e  #f7768e    #1a1b26  #f7768e   #f7768e
+
+output * bg #1a1b26 solid_color
+
+# Caps Lock acts as Escape. For Esc-on-tap / Ctrl-on-hold (like Karabiner on macOS)
+# use keyd instead: see linux/keyd/default.conf in the dotfiles repo.
+input type:keyboard {
+    xkb_options caps:escape
+    repeat_delay 250
+    repeat_rate 40
+}
+input type:touchpad {
+    tap enabled
+    natural_scroll enabled
+    dwt enabled
+}
+
+# --- Basics -----------------------------------------------------------------------
+bindsym $mod+Return exec $term
+bindsym $mod+Shift+q kill
+bindsym $mod+d exec $menu
+floating_modifier $mod normal
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway?' -B 'Yes, exit' 'swaymsg exit'
+bindsym $mod+q exec $lock
+
+# --- Focus and move (hjkl + arrows) ---------------------------------------------------
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$right move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# --- Workspaces -----------------------------------------------------------------------
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Tab workspace back_and_forth
+bindsym $mod+n workspace next
+bindsym $mod+p workspace prev
+bindsym $mod+Shift+Tab move workspace to output right
+
+# --- Layout -------------------------------------------------------------------------
+bindsym $mod+b splith
+bindsym $mod+v splitv
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+mode "resize" {
+    bindsym $left resize shrink width 50px
+    bindsym $down resize grow height 50px
+    bindsym $up resize shrink height 50px
+    bindsym $right resize grow width 50px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# --- Hardware keys and screenshots ------------------------------------------------------
+bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+bindsym XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+bindsym XF86AudioPlay exec playerctl play-pause
+bindsym XF86AudioNext exec playerctl next
+bindsym XF86AudioPrev exec playerctl previous
+bindsym Print exec grim -g "$(slurp)" - | wl-copy
+bindsym Shift+Print exec grim - | wl-copy
+
+# --- Window rules -------------------------------------------------------------------
+for_window [app_id="pavucontrol"] floating enable
+for_window [window_role="pop-up"] floating enable
+for_window [title="Picture-in-Picture"] floating enable, sticky enable
+
+# --- Session ------------------------------------------------------------------------
+bar {
+    swaybar_command waybar
+}
+
+exec mako
+exec swayidle -w \
+    timeout 600 'swaylock -f -c 1a1b26' \
+    timeout 900 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    before-sleep 'swaylock -f -c 1a1b26'
+
+# Distro integration (systemd/dbus environment, portals)
+include /etc/sway/config.d/*

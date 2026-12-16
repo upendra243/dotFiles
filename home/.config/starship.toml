@@ -1,0 +1,76 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Two-line prompt, Tokyo Night colors:
+#   user@dir  branch !2 ?1  v3.12  4s
+#   ❯
+add_newline = true
+command_timeout = 300
+scan_timeout = 20
+
+format = """
+$username$hostname$directory$git_branch$git_state$git_status$python$nodejs$golang$rust$cmd_duration
+$character"""
+
+[username]
+show_always = true
+format = '[$user]($style)[@](#565f89)'
+style_user = 'bold #7dcfff'
+style_root = 'bold #f7768e'
+
+[hostname]
+ssh_only = true
+format = '[$hostname]($style)[:](#565f89)'
+style = 'bold #e0af68'
+
+[directory]
+format = '[$path]($style)[$read_only]($read_only_style) '
+style = 'bold #9ece6a'
+truncation_length = 3
+truncate_to_repo = true
+read_only = ' 󰌾'
+
+[git_branch]
+format = '[$symbol$branch]($style) '
+symbol = ' '
+style = '#bb9af7'
+
+[git_state]
+style = '#e0af68'
+
+[git_status]
+format = '([$all_status$ahead_behind]($style) )'
+style = '#f7768e'
+
+[python]
+format = '[$symbol$version( \($virtualenv\))]($style) '
+symbol = ' '
+style = '#e0af68'
+
+[nodejs]
+format = '[$symbol$version]($style) '
+symbol = ' '
+style = '#9ece6a'
+
+[golang]
+format = '[$symbol$version]($style) '
+symbol = ' '
+style = '#7dcfff'
+
+[rust]
+format = '[$symbol$version]($style) '
+symbol = ' '
+style = '#ff9e64'
+
+# Starting a JVM on every prompt is slow; keep Java off.
+[java]
+disabled = true
+
+[cmd_duration]
+min_time = 2000
+format = '[ $duration]($style) '
+style = '#565f89'
+
+[character]
+success_symbol = '[❯](bold #7aa2f7)'
+error_symbol = '[❯](bold #f7768e)'
+vimcmd_symbol = '[❮](bold #9ece6a)'

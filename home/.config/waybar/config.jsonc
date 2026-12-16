@@ -1,0 +1,39 @@
+// Waybar - status bar for Sway. Layout matches SketchyBar on macOS.
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "margin-top": 4,
+  "margin-left": 8,
+  "margin-right": 8,
+  "spacing": 4,
+
+  "modules-left": ["sway/workspaces", "sway/mode", "sway/window"],
+  "modules-right": ["cpu", "memory", "pulseaudio", "network", "battery", "clock"],
+
+  "sway/workspaces": { "disable-scroll": true, "all-outputs": false },
+  "sway/mode": { "format": " {}" },
+  "sway/window": { "max-length": 60 },
+
+  "cpu": { "format": " {usage}%", "interval": 5 },
+  "memory": { "format": " {percentage}%", "interval": 10 },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰖁 muted",
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+  },
+  "network": {
+    "format-wifi": "󰖩 {essid}",
+    "format-ethernet": "󰈀 wired",
+    "format-disconnected": "󰖪 offline",
+    "tooltip-format": "{ifname} {ipaddr}"
+  },
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-icons": ["󰁺", "󰁻", "󰁽", "󰁿", "󰂁", "󰁹"],
+    "states": { "warning": 25, "critical": 10 }
+  },
+  "clock": { "format": "󰥔 {:%a %d %b  %H:%M}", "interval": 30, "tooltip-format": "{calendar}" }
+}

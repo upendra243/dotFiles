@@ -1,0 +1,50 @@
+# Homebrew packages. macOS uses all of it; Linux (Linuxbrew) skips the macOS section.
+#   brew bundle --file=packages/Brewfile
+
+# --- Shell & CLI (Phase 1) --------------------------------------------------
+brew "git"
+brew "zsh"
+brew "curl"
+brew "starship"                  # prompt
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+brew "fzf"                       # fuzzy finder: Ctrl-R / Ctrl-T / Alt-C
+brew "ripgrep"                   # rg
+brew "fd"
+brew "bat"
+brew "eza"                       # ls
+brew "zoxide"                    # z
+brew "git-delta"                 # git diffs
+brew "lazygit"
+brew "yazi"                      # file manager
+brew "btop"
+brew "jq"
+brew "tlrc"                      # tldr pages
+
+# --- Editor & multiplexer (Phase 2) -----------------------------------------
+brew "neovim"
+brew "tree-sitter-cli"           # needed by LazyVim's treesitter
+brew "tmux"
+
+# --- Repo guardrails -----------------------------------------------------------
+brew "gitleaks"
+brew "shellcheck"
+
+if OS.mac?
+  # Terminal, font, launcher
+  cask "ghostty"
+  cask "font-jetbrains-mono-nerd-font"
+  cask "raycast"
+
+  # Tiling desktop (Phases 3-4)
+  tap "nikitabobko/tap"
+  cask "nikitabobko/tap/aerospace"
+  tap "FelixKratz/formulae"
+  brew "FelixKratz/formulae/sketchybar"
+  brew "FelixKratz/formulae/borders"
+  cask "font-sketchybar-app-font"
+
+  # Caps Lock = Esc on tap / Ctrl on hold. Installs a keyboard driver, so it's opt-in:
+  # install.sh asks and sets DOTFILES_WITH_KARABINER=1.
+  cask "karabiner-elements" if ENV["DOTFILES_WITH_KARABINER"] == "1"
+end

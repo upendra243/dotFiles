@@ -1,0 +1,17 @@
+# mako - notifications for Sway. Tokyo Night, quiet by default.
+font=JetBrainsMono Nerd Font 11
+background-color=#1a1b26f0
+text-color=#c0caf5
+border-color=#7aa2f7
+border-size=2
+border-radius=8
+padding=10
+margin=10
+width=360
+default-timeout=5000
+max-visible=3
+anchor=top-right
+
+[urgency=critical]
+border-color=#f7768e
+default-timeout=0

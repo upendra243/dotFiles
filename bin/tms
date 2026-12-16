@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# tms - tmux sessionizer.
+#   tms            pick a project (zoxide history + folders under $TMS_ROOTS) with fzf
+#   tms <dir>      open that directory
+# Jumps to the project's tmux session, creating it if needed.
+# TMS_ROOTS: space-separated folders to scan (default: ~/workspace ~/projects ~/code ~/src).
+set -euo pipefail
+
+if [ $# -gt 0 ]; then
+  dir=$1
+else
+  command -v fzf >/dev/null 2>&1 || { echo "tms: fzf is required" >&2; exit 1; }
+  roots=${TMS_ROOTS:-"$HOME/workspace $HOME/projects $HOME/code $HOME/src"}
+  dir=$(
+    {
+      command -v zoxide >/dev/null 2>&1 && zoxide query -l
+      for r in $roots; do
+        [ -d "$r" ] && find "$r" -mindepth 1 -maxdepth 2 -type d -not -name '.*' 2>/dev/null
+      done
+    } | awk '!seen[$0]++' | fzf --prompt 'session> '
+  ) || exit 0
+fi
+
+[ -d "$dir" ] || { echo "tms: not a directory: $dir" >&2; exit 1; }
+name=$(basename "$dir" | tr '.:' '__')
+
+tmux has-session -t="$name" 2>/dev/null || tmux new-session -ds "$name" -c "$dir"
+if [ -n "${TMUX:-}" ]; then
+  tmux switch-client -t "$name"
+else
+  tmux attach-session -t "$name"
+fi

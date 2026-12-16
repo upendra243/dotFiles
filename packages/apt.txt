@@ -1,0 +1,12 @@
+# Debian/Ubuntu: base packages (always installed). Modern CLI tools come from Linuxbrew.
+git
+curl
+zsh
+build-essential
+procps
+file
+shellcheck
+zsh-autosuggestions
+zsh-syntax-highlighting
+fontconfig
+unzip
