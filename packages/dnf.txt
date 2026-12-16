@@ -1,0 +1,5 @@
+# Fedora packages (dnf). One per line.
+git
+curl
+zsh
+ShellCheck

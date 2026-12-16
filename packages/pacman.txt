@@ -1,0 +1,6 @@
+# Arch packages (pacman). One per line.
+git
+curl
+zsh
+shellcheck
+gitleaks

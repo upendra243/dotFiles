@@ -1,0 +1,5 @@
+# Debian/Ubuntu packages (apt). One per line.
+git
+curl
+zsh
+shellcheck

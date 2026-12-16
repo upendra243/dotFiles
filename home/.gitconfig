@@ -1,0 +1,40 @@
+# ~/.gitconfig - generic git defaults (managed by dotfiles; safe to share).
+# Your name, email, credential helpers and work URL rewrites live in
+# ~/.gitconfig.local, which is included at the end so it always wins.
+
+[init]
+	defaultBranch = main
+[pull]
+	rebase = true
+[rebase]
+	autoStash = true
+	autoSquash = true
+[push]
+	default = simple
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[diff]
+	algorithm = histogram
+	colorMoved = default
+[merge]
+	conflictStyle = zdiff3
+[rerere]
+	enabled = true
+[branch]
+	sort = -committerdate
+[help]
+	autocorrect = prompt
+[alias]
+	st = status -sb
+	co = checkout
+	sw = switch
+	br = branch
+	ci = commit
+	amend = commit --amend --no-edit
+	unstage = restore --staged
+	last = log -1 HEAD --stat
+	lg = log --graph --abbrev-commit --date=relative --format='%C(yellow)%h%C(reset) %s %C(dim)(%cr) %C(blue)%an%C(reset)%C(auto)%d'
+
+[include]
+	path = ~/.gitconfig.local

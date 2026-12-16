@@ -1,0 +1,12 @@
+# Homebrew packages (macOS, and Linux if you use Linuxbrew).
+# Install/update with:  brew bundle --file=packages/Brewfile
+# Later phases add the terminal, editor and window-manager tools here.
+
+# Core
+brew "git"
+brew "zsh"
+brew "curl"
+
+# Repo guardrails (pre-commit hook)
+brew "gitleaks"
+brew "shellcheck"

@@ -1,0 +1,12 @@
+# Machine-local files never belong in this public repo.
+*.local
+.env
+.env.*
+*.pem
+*.key
+.dotfiles-backup/
+
+# Tooling noise
+.DS_Store
+.claude-flow/
+.claude/settings.local.json
