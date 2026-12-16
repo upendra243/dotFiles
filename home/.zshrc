@@ -21,8 +21,16 @@ esac
 [[ -n $_f && -r $_f ]] && source "$_f"
 unset _f
 
+# Full completion check at most once a day; otherwise reuse the cached dump (much faster).
 autoload -Uz compinit
-compinit -d "$ZSH_CACHE_DIR/zcompdump"
+_dump=$ZSH_CACHE_DIR/zcompdump
+_stale=($_dump(N.mh+24))
+if [[ ! -s $_dump || -n $_stale ]]; then
+  compinit -d "$_dump"
+else
+  compinit -C -d "$_dump"
+fi
+unset _dump _stale
 
 for _f in "$ZSH_CONFIG_DIR"/post/*.zsh(N); do source "$_f"; done
 unset _f
