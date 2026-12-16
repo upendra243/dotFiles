@@ -8,6 +8,8 @@
 #                        backup  ~/.zshrc  <backup copy>
 #                        link    ~/.zshrc  <repo file it points to>
 #                        local   ~/.zshrc.local  (created/appended by migration; never deleted)
+#                        script  <restore script>  (macOS defaults: run on restore)
+#                        service sketchybar        (brew service: stopped on restore)
 
 BACKUP_ROOT=${DOTFILES_BACKUP_ROOT:-$HOME/.dotfiles-backup}
 RUN_ID=${RUN_ID:-$(timestamp)}
@@ -86,6 +88,12 @@ restore_one() {
         ;;
       local)
         info "kept $(tilde "$target") (holds your migrated settings; delete it yourself if unwanted)"
+        ;;
+      script)
+        if [ -f "$target" ]; then run bash "$target" && ok "restored $detail"; fi
+        ;;
+      service)
+        command -v brew >/dev/null 2>&1 && run brew services stop "$target" >/dev/null && ok "stopped $target"
         ;;
     esac
   done <"$dir/manifest.tsv"

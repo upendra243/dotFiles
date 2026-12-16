@@ -89,6 +89,8 @@ done
 . "$DOTFILES_DIR/lib/migrate.sh"
 # shellcheck source=lib/packages.sh
 . "$DOTFILES_DIR/lib/packages.sh"
+# shellcheck source=lib/macos.sh
+. "$DOTFILES_DIR/lib/macos.sh"
 
 if [ "$DOTFILES_INPUT" != /dev/tty ]; then exec 9<"$DOTFILES_INPUT"; fi
 [ "$(id -u)" -eq 0 ] && die "Don't run this as root. Everything installs for your own user."
@@ -117,6 +119,11 @@ link_all
 
 if [ -d "$DOTFILES_DIR/.git" ]; then
   run git -C "$DOTFILES_DIR" config core.hooksPath .githooks
+fi
+
+if [ "$OS" = darwin ]; then
+  step "macOS desktop"
+  setup_macos
 fi
 
 step "Login shell"
