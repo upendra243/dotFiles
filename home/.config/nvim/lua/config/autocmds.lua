@@ -1,0 +1,1 @@
+-- Autocommands on top of LazyVim's defaults. See :h lazyvim-autocmds
