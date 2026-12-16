@@ -3,6 +3,7 @@
 #
 #   home/.zshrc            -> ~/.zshrc
 #   home/.config/<app>/    -> ~/.config/<app>   (whole directory, so edits land in the repo)
+#                             ($XDG_CONFIG_HOME/<app> when that is set, since that's where tools look)
 #
 # Other entries already in ~/.config are left alone.
 
@@ -31,7 +32,7 @@ link_targets() {
     [ -e "$src" ] || continue
     name=${src##*/}
     skip_for_os "$name" && continue
-    printf '%s\t%s\n' "$src" "$HOME/.config/$name"
+    printf '%s\t%s\n' "$src" "${XDG_CONFIG_HOME:-$HOME/.config}/$name"
   done
 }
 
