@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# SketchyBar - replaces the (auto-hidden) macOS menu bar.
+# Event-driven: workspaces and the front app update on events; only the clock,
+# CPU and battery poll, at slow intervals.
+#   Reload: sketchybar --reload
+
+CONFIG_DIR=${CONFIG_DIR:-$HOME/.config/sketchybar}
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+# shellcheck source=colors.sh
+source "$CONFIG_DIR/colors.sh"
+FONT="JetBrainsMono Nerd Font"
+APP_FONT="sketchybar-app-font:Regular:14.0"
+
+sketchybar --bar position=top height=34 margin=8 y_offset=4 corner_radius=8 \
+  color="$BAR_COLOR" border_width=1 border_color="$BORDER" \
+  blur_radius=0 shadow=off sticky=on topmost=off padding_left=6 padding_right=6
+
+sketchybar --default updates=when_shown \
+  icon.font="$FONT:Bold:14.0" icon.color="$FG" \
+  label.font="$FONT:Semibold:13.0" label.color="$FG" \
+  padding_left=3 padding_right=3 \
+  icon.padding_left=6 icon.padding_right=3 label.padding_left=3 label.padding_right=6
+
+# --- Left: AeroSpace workspaces (number + app icons), then the focused app ------
+sketchybar --add event aerospace_workspace_change
+for sid in 1 2 3 4 5 6 7 8 9; do
+  sketchybar --add item "space.$sid" left \
+    --set "space.$sid" drawing=off icon="$sid" label.font="$APP_FONT" label.y_offset=-1 \
+      background.color="$BG_HL" background.corner_radius=6 background.height=24 background.drawing=off \
+      click_script="aerospace workspace $sid"
+done
+
+# One hidden controller refreshes every workspace item in a single pass.
+sketchybar --add item spaces_ctl left \
+  --set spaces_ctl drawing=off updates=on script="$PLUGIN_DIR/aerospace.sh" \
+  --subscribe spaces_ctl aerospace_workspace_change front_app_switched system_woke
+
+sketchybar --add item front_app left \
+  --set front_app icon.font="$APP_FONT" icon.color="$ACCENT" label.color="$FG" \
+    padding_left=10 script="$PLUGIN_DIR/front_app.sh" \
+  --subscribe front_app front_app_switched
+
+# --- Right (added right to left): clock, battery, volume, CPU ------------------
+sketchybar --add item clock right \
+  --set clock icon=󰥔 icon.color="$CYAN" update_freq=30 script="$PLUGIN_DIR/clock.sh" \
+  --add item battery right \
+  --set battery update_freq=120 script="$PLUGIN_DIR/battery.sh" \
+  --subscribe battery power_source_change system_woke \
+  --add item volume right \
+  --set volume icon.color="$MAGENTA" script="$PLUGIN_DIR/volume.sh" \
+  --subscribe volume volume_change \
+  --add item cpu right \
+  --set cpu icon= icon.color="$GREEN" update_freq=5 script="$PLUGIN_DIR/cpu.sh"
+
+sketchybar --update
+sketchybar --trigger aerospace_workspace_change

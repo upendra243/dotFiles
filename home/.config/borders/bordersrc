@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# JankyBorders - a thin accent border around the focused window.
+# Run on start by `brew services start borders`; re-run this file to apply changes.
+options=(
+  style=round
+  width=5.0
+  hidpi=on
+  active_color=0xff7aa2f7
+  inactive_color=0x00000000
+)
+borders "${options[@]}"
