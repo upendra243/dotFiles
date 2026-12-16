@@ -6,6 +6,7 @@
 #
 #   ~/.zshrc     -> ~/.zshrc.local
 #   ~/.zprofile  -> ~/.zprofile.local
+#   ~/.zshenv    -> ~/.zshenv.local       (Linux only; macOS keeps its own ~/.zshenv)
 #   ~/.profile   -> ~/.zprofile.local     (only when switching from bash; it's POSIX sh)
 #   ~/.bashrc, ~/.bash_profile -> ~/.zshrc.local   (interactive mode only; bash syntax may differ)
 #   ~/.gitconfig -> ~/.gitconfig.local    (copied as-is; name/email/credentials)
@@ -28,6 +29,9 @@ migration_sources() {
   for f in .zshrc .zprofile .gitconfig; do
     [ -f "$HOME/$f" ] && ! is_ours "$HOME/$f" && printf '%s\n' "$HOME/$f"
   done
+  if [ "$OS" = linux ] && [ -f "$HOME/.zshenv" ] && ! is_ours "$HOME/.zshenv"; then
+    printf '%s\n' "$HOME/.zshenv"
+  fi
   if [ "${SHELL##*/}" = bash ]; then
     for f in .profile .bash_profile .bashrc; do
       [ -f "$HOME/$f" ] && printf '%s\n' "$HOME/$f"
@@ -204,6 +208,7 @@ migrate_all() {
         case "${f##*/}" in
           .zshrc) migrate_rc "$f" "$HOME/.zshrc.local" "$MIGRATE_MODE" ;;
           .zprofile) migrate_rc "$f" "$HOME/.zprofile.local" "$MIGRATE_MODE" ;;
+          .zshenv) migrate_rc "$f" "$HOME/.zshenv.local" "$MIGRATE_MODE" ;;
           .profile) migrate_rc "$f" "$HOME/.zprofile.local" "$MIGRATE_MODE" 'copied from' ;;
           .bashrc | .bash_profile)
             if [ "$MIGRATE_MODE" = interactive ]; then

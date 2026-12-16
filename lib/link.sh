@@ -7,9 +7,9 @@
 #
 # Other entries already in ~/.config are left alone.
 
-# Apps that only make sense on one OS.
+# Entries that only make sense on one OS. On macOS ~/.zshenv is left alone.
 DARWIN_ONLY=' aerospace sketchybar borders karabiner '
-LINUX_ONLY=' sway waybar fuzzel mako keyd '
+LINUX_ONLY=' sway waybar fuzzel mako keyd .zshenv '
 
 skip_for_os() {
   case "$OS" in
@@ -26,6 +26,7 @@ link_targets() {
     [ -e "$src" ] || continue
     name=${src##*/}
     [ "$name" = .config ] && continue
+    skip_for_os "$name" && continue
     printf '%s\t%s\n' "$src" "$HOME/$name"
   done
   for src in "$DOTFILES_DIR"/home/.config/* "$DOTFILES_DIR"/home/.config/.[!.]*; do

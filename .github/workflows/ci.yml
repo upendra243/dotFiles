@@ -50,6 +50,8 @@ jobs:
         run: |
           export XDG_RUNTIME_DIR=$(mktemp -d)
           chmod 700 "$XDG_RUNTIME_DIR"
+          # Headless backend: validate the config without a real display/seat.
+          export WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman
           if ! out=$(sway --validate --config home/.config/sway/config 2>&1); then
             echo "$out"
             echo "::error title=sway config::$(printf '%s\n' "$out" | tail -n 8 | awk '{printf "%s%%0A", $0}')"

@@ -37,6 +37,7 @@ never tracks:
 |---|---|---|
 | `~/.zshrc` | `~/.zshrc.local` | block by block |
 | `~/.zprofile` | `~/.zprofile.local` | block by block |
+| `~/.zshenv` | `~/.zshenv.local` | block by block, **Linux only** (on macOS your `~/.zshenv` is left alone) |
 | `~/.gitconfig` | `~/.gitconfig.local` | copied as-is (name, email, credential helpers, URL rewrites) |
 | `~/.profile` | `~/.zprofile.local` | only when your current shell is bash (POSIX sh, so it's safe in zsh) |
 | `~/.bashrc`, `~/.bash_profile` | `~/.zshrc.local` | only in `interactive` mode and only when your current shell is bash; these files are left in place |
