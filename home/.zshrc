@@ -22,11 +22,12 @@ esac
 unset _f
 
 # Full completion check at most once a day; otherwise reuse the cached dump (much faster).
+# -i: skip insecure completion dirs silently instead of prompting (common on shared Linux boxes).
 autoload -Uz compinit
 _dump=$ZSH_CACHE_DIR/zcompdump
 _stale=($_dump(N.mh+24))
 if [[ ! -s $_dump || -n $_stale ]]; then
-  compinit -d "$_dump"
+  compinit -i -d "$_dump"
 else
   compinit -C -d "$_dump"
 fi

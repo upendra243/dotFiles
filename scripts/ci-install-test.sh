@@ -4,7 +4,7 @@
 # Failures are printed as GitHub annotations (::error::), which are visible on the run
 # page without signing in.
 set -uo pipefail
-cd "$(git rev-parse --show-toplevel)"
+cd "$(git rev-parse --show-toplevel)" || exit 1
 
 work=$(mktemp -d)
 export HOME="$work/home"
