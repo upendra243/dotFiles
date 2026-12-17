@@ -33,7 +33,7 @@ Linux only: `alt b` / `alt v` split horizontally / vertically · `alt minus` sho
 `alt shift minus` move to scratchpad · `alt space` toggle focus between floating and tiled ·
 `alt a` focus parent · `alt q` lock screen · `Print` copies a screenshot of a region.
 
-Default workspace homes (macOS rules, easy to edit): 2 browser · 3 editor/IDE · 4 chat · 5 mail.
+Workspace homes (macOS rules in `aerospace.toml`, easy to edit): 1 terminal · 2 browser · 3 editor/IDE · 4 Teams · 5 Outlook · 6 Claude · 7 ChatGPT · 8 free · 9 everything else. Small utilities (Wispr Flow, Raycast, System Settings, ...) float on the current workspace.
 
 ## tmux (prefix `Ctrl-a`)
 

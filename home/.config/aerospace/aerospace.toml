@@ -116,53 +116,24 @@ alt-shift-k = ['join-with up', 'mode main']
 alt-shift-l = ['join-with right', 'mode main']
 
 # --- Window rules --------------------------------------------------------------
-# Default homes: 1 terminal, 2 browser, 3 editor/IDE, 4 chat, 5 mail. Edit freely.
+# Only the first rule that matches a new window runs, so order matters:
+# floating utilities first, then one home per app, then everything else to 9.
+#
+#   1 terminal   2 browser   3 editor/IDE   4 Teams   5 Outlook   6 Claude   7 ChatGPT
+#   8 (free)     9 everything else (Finder, notes, databases, Office, ...)
+#
+# Find an app's id with `aerospace list-apps`. Windows already open stay put;
+# move them with alt-shift-<number>.
+
+# Float: small utilities, overlays and system prompts. They stay on the current workspace.
+[[on-window-detected]]
+if.app-id = 'com.electron.wispr-flow'    # Wispr Flow dictation bar
+run = 'layout floating'
 
 [[on-window-detected]]
-if.app-id = 'com.google.Chrome'
-run = 'move-node-to-workspace 2'
+if.app-id = 'com.raycast.macos'
+run = 'layout floating'
 
-[[on-window-detected]]
-if.app-id = 'com.apple.Safari'
-run = 'move-node-to-workspace 2'
-
-[[on-window-detected]]
-if.app-id = 'org.mozilla.firefox'
-run = 'move-node-to-workspace 2'
-
-[[on-window-detected]]
-if.app-id = 'company.thebrowser.Browser'
-run = 'move-node-to-workspace 2'
-
-[[on-window-detected]]
-if.app-id = 'com.microsoft.VSCode'
-run = 'move-node-to-workspace 3'
-
-[[on-window-detected]]
-if.app-id = 'com.todesktop.230313mzl4w4u92'   # Cursor
-run = 'move-node-to-workspace 3'
-
-[[on-window-detected]]
-if.app-id = 'com.google.android.studio'
-run = 'move-node-to-workspace 3'
-
-[[on-window-detected]]
-if.app-id = 'com.tinyspeck.slackmacgap'
-run = 'move-node-to-workspace 4'
-
-[[on-window-detected]]
-if.app-id = 'com.microsoft.teams2'
-run = 'move-node-to-workspace 4'
-
-[[on-window-detected]]
-if.app-id = 'com.apple.mail'
-run = 'move-node-to-workspace 5'
-
-[[on-window-detected]]
-if.app-id = 'com.microsoft.Outlook'
-run = 'move-node-to-workspace 5'
-
-# Small utility windows float instead of tiling.
 [[on-window-detected]]
 if.app-id = 'com.apple.systempreferences'
 run = 'layout floating'
@@ -176,5 +147,97 @@ if.app-id = 'com.apple.ActivityMonitor'
 run = 'layout floating'
 
 [[on-window-detected]]
+if.app-id = 'com.apple.AccessibilityUIServer'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.UserNotificationCenter'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.microsoft.autoupdate2'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'org.pqrs.Karabiner-Elements.Settings'
+run = 'layout floating'
+
+[[on-window-detected]]
 if.window-title-regex-substring = 'Picture[- ]in[- ]Picture'
 run = 'layout floating'
+
+# 1: terminal
+[[on-window-detected]]
+if.app-id = 'com.apple.Terminal'
+run = 'move-node-to-workspace 1'
+
+[[on-window-detected]]
+if.app-id = 'com.mitchellh.ghostty'
+run = 'move-node-to-workspace 1'
+
+[[on-window-detected]]
+if.app-id = 'com.googlecode.iterm2'
+run = 'move-node-to-workspace 1'
+
+# 2: browser
+[[on-window-detected]]
+if.app-id = 'com.google.Chrome'
+run = 'move-node-to-workspace 2'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Safari'
+run = 'move-node-to-workspace 2'
+
+[[on-window-detected]]
+if.app-id = 'org.mozilla.firefox'
+run = 'move-node-to-workspace 2'
+
+[[on-window-detected]]
+if.app-id = 'company.thebrowser.Browser'    # Arc
+run = 'move-node-to-workspace 2'
+
+# 3: editor / IDE (usually only one is open)
+[[on-window-detected]]
+if.app-id = 'com.microsoft.VSCode'
+run = 'move-node-to-workspace 3'
+
+[[on-window-detected]]
+if.app-id = 'com.todesktop.230313mzl4w4u92'    # Cursor
+run = 'move-node-to-workspace 3'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.dt.Xcode'
+run = 'move-node-to-workspace 3'
+
+[[on-window-detected]]
+if.app-id = 'com.google.android.studio'
+run = 'move-node-to-workspace 3'
+
+# 4: Teams
+[[on-window-detected]]
+if.app-id = 'com.microsoft.teams2'
+run = 'move-node-to-workspace 4'
+
+# 5: Outlook
+[[on-window-detected]]
+if.app-id = 'com.microsoft.Outlook'
+run = 'move-node-to-workspace 5'
+
+# 6: Claude
+[[on-window-detected]]
+if.app-id = 'com.anthropic.claudefordesktop'
+run = 'move-node-to-workspace 6'
+
+# 7: ChatGPT
+[[on-window-detected]]
+if.app-id = 'com.openai.chat'
+run = 'move-node-to-workspace 7'
+
+[[on-window-detected]]
+if.app-id = 'com.openai.codex'
+run = 'move-node-to-workspace 7'
+
+# 9: everything else (matches any window, so it must stay last)
+[[on-window-detected]]
+if = 'true'
+run = 'move-node-to-workspace 9'
