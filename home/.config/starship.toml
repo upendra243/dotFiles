@@ -43,9 +43,11 @@ format = '([$all_status$ahead_behind]($style) )'
 style = '#f7768e'
 
 [python]
-python_binary = ['python3', 'python']   # one call on most systems (python is often missing or a slow shim)
-format = '[$symbol$version( \($virtualenv\))]($style) '
-symbol = ' '
+# Ask pyenv for the version (fast) instead of running python, which can take
+# over a second on some machines. Shows nothing when there's no version.
+pyenv_version_name = true
+pyenv_prefix = ''
+format = '([ $version( \($virtualenv\))]($style) )'
 style = '#e0af68'
 
 [nodejs]
