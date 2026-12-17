@@ -4,7 +4,8 @@
 #   user@dir  branch !2 ?1  v3.12  4s
 #   ❯
 add_newline = true
-command_timeout = 300
+# Version managers like pyenv can take ~0.5s to answer; give them time instead of warning.
+command_timeout = 1000
 scan_timeout = 20
 
 format = """
@@ -42,6 +43,7 @@ format = '([$all_status$ahead_behind]($style) )'
 style = '#f7768e'
 
 [python]
+python_binary = ['python3', 'python']   # one call on most systems (python is often missing or a slow shim)
 format = '[$symbol$version( \($virtualenv\))]($style) '
 symbol = ' '
 style = '#e0af68'
